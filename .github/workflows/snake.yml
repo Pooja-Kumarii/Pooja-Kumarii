@@ -1,0 +1,31 @@
+name: Generate contribution snake
+
+on:
+  schedule:
+    # Runs every day. 22:17 UTC is 03:17 in Pakistan.
+    - cron: "17 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Generate sky blue contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-contribution-grid-snake.svg?color_snake=#7DD3FC&color_dots=#0A1928,#12344E,#17608C,#3896CD,#BAE6FD
+            dist/github-contribution-grid-snake-dark.svg?color_snake=#7DD3FC&color_dots=#0A1928,#12344E,#17608C,#3896CD,#BAE6FD
+      - name: Push snake to the output branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+          commit_message: Update contribution snake
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
