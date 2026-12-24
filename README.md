@@ -52,7 +52,7 @@
 
 <br />
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Pooja-Kumarii&hide_border=true&bg_color=F0F9FF&color=12344E&line=3896CD&point=7DD3FC&area=true&area_color=BAE6FD" alt="GitHub activity graph" width="100%" />
+<img src="./activity-graph.svg" alt="GitHub activity graph" width="100%" />
 
 </div>
 
